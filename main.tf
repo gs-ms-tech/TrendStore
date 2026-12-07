@@ -9,22 +9,24 @@ terraform {
   }
 }
 
+# Provider - Mumbai
 provider "aws" {
   region = "ap-south-1"
   alias  = "Mumbai"
 }
 
 # Security Group
-resource "aws_security_group" "Final" {
-  name        = "Final"
+resource "aws_security_group" "Trend_mumbai_sg" {
+  name        = "Trend_mumbai_sg"
   description = "Allow SSH and HTTP traffic"
   provider    = aws.Mumbai
 
   tags = {
-    Name = "south-Final"
+    Name = "Trend_mumbai"
   }
 
   ingress {
+    description = "SSH"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
@@ -32,6 +34,7 @@ resource "aws_security_group" "Final" {
   }
 
   ingress {
+    description = "HTTP"
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
@@ -39,6 +42,7 @@ resource "aws_security_group" "Final" {
   }
 
   ingress {
+    description = "TCP"
     from_port   = 3000
     to_port     = 3000
     protocol    = "tcp"
@@ -53,13 +57,13 @@ resource "aws_security_group" "Final" {
   }
 }
 
-# EC2 Instance
-resource "aws_instance" "trend_project1" {
-  provider        = aws.Mumbai
-  ami             = "ami-019715e0d74f695be"
-  instance_type   = "m7i-flex.large"
-  key_name        = "devops"
-  vpc_security_group_ids = [aws_security_group.Final.id]
+# EC2 Trend server in Mumbai Region
+resource "aws_instance" "Trend_mumbai" {
+  provider               = aws.Mumbai
+  ami                    = "ami-0cd977c8141478382"
+  instance_type          = "t3.micro"
+  key_name               = "DevOps_06_05_2026"
+  vpc_security_group_ids = [aws_security_group.Trend_mumbai_sg.id]
 
   tags = {
     Name = "Trend-Project"
