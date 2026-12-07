@@ -2,6 +2,17 @@ The Project workflow:
 
 Developer → GitHub → Jenkins → Build → Test → Push Image → Deploy to Kubernetes Jenkins → Docker Build → DockerHub → AWS EKS → Kubernetes Deployment → LoadBalancer → Browser
 
+Ensure below steps before deployment:
+1.Launch EC2 instance. (create a user, attach administracter access and attach that user in ec2 instances)
+2.Git installed
+3.Docker installed
+4.Jenkins installed.
+5.kubernaties cluster
+6.Git hub and jenkins webhook connection.
+7.Docker hub and AWS credentials updated on Jenkins.
+8.IAM - user creation and attach required policy.
+9.Git hub -below files should be present: Dockerfile Jenkinsfile deployment.yaml service.yaml dist/
+
 DevOps Practice Project – Dist Directory
 
 This repository contains the production-ready build files (dist folder) for DevOps practice and deployment exercises.
