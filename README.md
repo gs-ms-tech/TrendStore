@@ -1,3 +1,7 @@
+The Project workflow:
+
+Developer → GitHub → Jenkins → Build → Test → Push Image → Deploy to Kubernetes Jenkins → Docker Build → DockerHub → AWS EKS → Kubernetes Deployment → LoadBalancer → Browser
+
 DevOps Practice Project – Dist Directory
 
 This repository contains the production-ready build files (dist folder) for DevOps practice and deployment exercises.
