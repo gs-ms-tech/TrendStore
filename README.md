@@ -13,6 +13,9 @@ Ensure below steps before deployment:
 8.IAM - user creation and attach required policy.
 9.Git hub -below files should be present: Dockerfile Jenkinsfile deployment.yaml service.yaml dist/
 
+Clone the below mentioned repository to local or EC2 server.
+Repo URL : https://github.com/Vennilavanguvi/Trend.git
+
 DevOps Practice Project – Dist Directory
 
 This repository contains the production-ready build files (dist folder) for DevOps practice and deployment exercises.
