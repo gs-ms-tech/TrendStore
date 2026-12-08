@@ -16,95 +16,109 @@ Ensure below steps before deployment:
 Clone the below mentioned repository to local or EC2 server.
 Repo URL : https://github.com/Vennilavanguvi/Trend.git
 
-DevOps Practice Project – Dist Directory
+Dockerize the application by creating Dockerfile
 
-This repository contains the production-ready build files (dist folder) for DevOps practice and deployment exercises.
+installed docker and nginx
 
-It is intentionally structured to help learners focus on CI/CD pipelines, hosting, containerization, and infrastructure setup rather than application development.
+Dockerfile:
+FROM nginx:alpine
+WORKDIR /usr/share/nginx/html
+RUN rm -rf ./*
+COPY dist/ /usr/share/nginx/html/
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
 
-📁 What This Repository Contains
+Build the Docker image:
+docker build -t trendstore:v1 .
 
-dist/ – Compiled and production-ready static files
+Run the container:
+docker run -d -p 3000:80 -name trendstore trendstore:v1
 
-HTML
+Access:
+http://http://13.235.73.168:3000//
 
-CSS
+Terraform:
 
-JavaScript
+Intalled Terraform locally to create infrastructure:
 
-Assets (images, fonts, etc.)
+Verify:
+aws --version
 
-These files are ready to deploy to:
+Configure AWS
+Use an approved AWS authentication method, preferably an IAM role or temporary credentials.
 
-Web servers (Nginx / Apache)
+aws configure
 
-Cloud platforms (AWS S3, Azure Blob, GCP Storage)
+Define infrastructure in main.tf to create VPC, IAM, EC2 with Jenkins, etc.
 
-Containerized environments (Docker + Nginx)
+Execute Terraform as follow the below commands
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
 
-Kubernetes clusters
+DockerHub: Push the code to GitHub
+Objective: Store your complete DevOps project in GitHub.
+Create a new GitHub repository and Your repository should eventually contain all the required files to build the project.
 
-CI/CD pipeline demonstrations
+Kubernetes:
+Prerequisites
+- AWS account with permission to create EKS resources.
+- AWS CLI installed.
+- kubectl installed.
+- eksctl installed.
 
-🎯 Purpose of This Repository
+Check the versions:
+aws --version
+kubectl version --client
+eksctl version
 
-This repository is designed for:
+Setup the Kubernetes in AWS EKS and EKS cluster is running as successfully and confirm.
 
-DevOps beginners
+ ap-south-1
+Default output format [None]:
+ubuntu@ip-172-31-6-186:~$ eksctl create cluster \
+  --name trend-tasks-cluster \
+  --region ap-south-1 \
+  --node-type t3.micro \
+  --nodes 2 \
+  --managed
 
-CI/CD practice
+Jenkins:
+Install and configure Jenkins
+Connect to the Jenkins EC2 instance through SSH.
 
-Deployment pipeline testing
+Install Java:
+sudo apt update
+sudo apt install fontconfig openjdk-21-jre -y
 
-Docker & Kubernetes deployment exercises
+Install Jenkins using the official instructions:
+https://www.jenkins.io/doc/book/installing/linux/?utm_source=chatgpt.com
 
-Web server configuration practice
+Start Jenkins:
+sudo systemctl enable jenkins
+sudo systemctl start jenkins
 
-Reverse proxy and load balancer setup
+Check:
+sudo systemctl status jenkins
+Open Jenkins: http://43.204.236.153:8080/
 
-The goal is to simulate real-world deployment scenarios using already built application files.
+Install Jenkins and necessary plugins (Docker, Git, Kubernetes, Pipeline) for build, push &deploy applications.
+Go to:
+Manage Jenkins → Plugins → Available Plugins
 
-❓ Why is there NO package.json?
+Install Docker on Jenkins EC2
 
-You may notice that this repository does not include:
+Allow the Jenkins service to access Docker:
+sudo usermod -aG docker jenkins
+sudo systemctl restart jenkins
 
-package.json
+Add github and dockerhub credentials in Jenkins
 
-node_modules
+Setup Github and jenkins integration using github webhook build trigger for auto build for every commit.
 
-Source code (src/)
+Create a declarative pipeline script and pipeline project to build, push & deploy using CI-CD.
 
-Build tools configuration
-
-✅ Reason:
-
-This repository only contains the final production build output (dist), not the development source code.
-
-In a typical project:
-
-Developers write source code.
-
-The project is built using tools like:
-
-Node.js
-
-Webpack
-
-Vite
-
-React (or other frameworks)
-
-A dist/ folder is generated.
-
-Only the production build is deployed to servers.
-
-This repository represents step 4 only.
-
-Since this is already the compiled output:
-
-No dependencies are required
-
-No build process is required
-
-No package.json is needed
-# TrendStore
+Monitoring:
+Setup a monitoring system to check the health of the cluster or application (opensource) is highly appreciable. 
