@@ -21,13 +21,13 @@ Dockerize the application by creating Dockerfile
 installed docker and nginx
 
 Dockerfile:
+
 FROM nginx:alpine
 WORKDIR /usr/share/nginx/html
 RUN rm -rf ./*
 COPY dist/ /usr/share/nginx/html/
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
-
 Build the Docker image:
 docker build -t trendstore:v1 .
 
