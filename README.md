@@ -85,6 +85,30 @@ ubuntu@ip-172-31-6-186:~$ eksctl create cluster \
   --nodes 2 \
   --managed
 
+eks-deployment.yaml
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trend-tasks-app
+  labels:
+    app: trend-tasks-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: trend-tasks-app
+  template:
+    metadata:
+      labels:
+        app: trend-tasks-app
+    spec:
+      containers:
+        - name: webserver
+          image: 755606277751/webserver:v1
+          ports:
+            - containerPort: 3000
+
 Jenkins:
 Install and configure Jenkins
 Connect to the Jenkins EC2 instance through SSH.
