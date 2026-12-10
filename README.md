@@ -222,7 +222,37 @@ Add github and dockerhub credentials in Jenkins
 
 Setup Github and jenkins integration using github webhook build trigger for auto build for every commit.
 
+Configure GitHub webhook
+Open your GitHub repository.
+
+Navigate to:
+Settings → Webhooks → Add webhook
+
+Configure:
+Field	           Value
+Payload       - URL	http://JENKINS-PUBLIC-IP:8080/github-webhook/
+Content type	 - application/json
+Events	       - Just the push event
+Active	       - Enabled
+
+In Jenkins job configuration, enable the GitHub hook trigger option.
+
 Create a declarative pipeline script and pipeline project to build, push & deploy using CI-CD.
 
+1. Open Jenkins dashboard.
+2. Select New Item.
+3. Enter name: TrendStore-CI-CD.
+4. Select Pipeline.
+5. Click OK.
+6. Navigate to Pipeline section.
+7. Select Pipeline script from SCM.
+8. SCM: Git.
+9. Repository URL:
+
 Monitoring:
-Setup a monitoring system to check the health of the cluster or application (opensource) is highly appreciable. 
+Setup a monitoring system to check the health of the cluster or application (opensource) is highly appreciable.
+
+Promethesus:
+
+EC2 -Prometheus agent install, config file - scrap - add application server host/9100 (port) then install grapana. open url with 3000 port. while connecting the test prometesus should open. EC2 - APP -Node exporter install
+Connections: Jenkins - Github project -project url (https://github.com/gs-ms-tech/TrendStore) repository name -->Triggeres---> definition-->Pipeline script from scm -->need to give repository url branch -select main, script path --jenkins file name should match.
